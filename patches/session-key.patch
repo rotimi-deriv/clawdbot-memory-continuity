@@ -1,0 +1,13 @@
+--- session-key.js.original
++++ session-key.js.modified
+@@ -67,7 +67,9 @@
+         return { sessionKey: params.baseSessionKey, parentSessionKey: undefined };
+     }
+     const normalizedThreadId = threadId.toLowerCase();
+-    const useSuffix = params.useSuffix ?? true;
++    // Changed default to false: threads share channel session for continuity
++    // This enables "same user in same channel = ONE session" behavior
++    const useSuffix = params.useSuffix ?? false;
+     const sessionKey = useSuffix
+         ? `${params.baseSessionKey}:thread:${normalizedThreadId}`
+         : params.baseSessionKey;

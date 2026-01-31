@@ -1,0 +1,14 @@
+{
+  "name": "memory-context-hook",
+  "version": "1.0.0",
+  "description": "Automatically loads memory files before processing inbound messages",
+  "type": "module",
+  "main": "index.js",
+  "clawdbot": {
+    "hook": {
+      "name": "memory-context",
+      "events": ["message:before"],
+      "description": "Loads AGENTS.md, MANDATORY_FIRST.md, and recent memory files before each message"
+    }
+  }
+}
